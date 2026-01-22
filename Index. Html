@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Chatbot</title>
+  <style>
+    body {
+      background-color: #f0f0f0;
+      font-family: Arial;
+    }
+    .box {
+      width: 300px;
+      margin: 50px auto;
+      background: white;
+      padding: 10px;
+      border-radius: 10px;
+    }
+    #chat {
+      height: 200px;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      padding: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h3>Chatbot 🤖</h3>
+  <div id="chat"></div>
+  <input id="msg" placeholder="Type here..." />
+  <button onclick="reply()">Send</button>
+</div>
+
+<script>
+function reply() {
+  let userText = document.getElementById("msg").value;
+  let chatBox = document.getElementById("chat");
+
+  chatBox.innerHTML += "<p><b>You:</b> " + userText + "</p>";
+
+  let botText = "I don't understand";
+
+  if (userText.toLowerCase().includes("hello")) {
+    botText = "Hello 😊";
+  }
+  else if (userText.toLowerCase().includes("name")) {
+    botText = "I am a simple chatbot";
+  }
+  else if (userText.toLowerCase().includes("bye")) {
+    botText = "Bye 👋";
+  }
+
+  chatBox.innerHTML += "<p><b>Bot:</b> " + botText + "</p>";
+  document.getElementById("msg").value = "";
+}
+</script>
+
+</body>
+</html>
